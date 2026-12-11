@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta httpEquiv="X-UA-Compatible" content="IE=edge" />
+    <!-- maximum-scale=1 stops iOS Safari auto-zooming focused inputs (< 16px); viewport-fit=cover gives real safe-area insets. -->
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover"
+    />
+    <title>Smart Settle</title>
+    <meta name="theme-color" content="#ffffff" />
+    <!-- Add to Home Screen (iPhone): standalone, no Safari chrome. -->
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <meta name="apple-mobile-web-app-title" content="Smart Settle" />
+    <!-- The base-url placeholder in the URLs below is filled by scripts/postexport-web.mjs ("" or "/name"). -->
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/manifest.json" />
+    <!-- The `react-native-web` recommended style reset: https://necolas.github.io/react-native-web/docs/setup/#root-element -->
+    <style id="expo-reset">
+      html,
+      body {
+        height: 100%;
+        margin: 0;
+        background-color: #ffffff;
+        overscroll-behavior: none;
+        -webkit-text-size-adjust: 100%;
+        text-size-adjust: 100%;
+        -webkit-tap-highlight-color: transparent;
+      }
+      /* Disable body scrolling: screens scroll via <ScrollView>. */
+      body {
+        overflow: hidden;
+      }
+      #root {
+        display: flex;
+        height: 100%;
+        flex: 1;
+      }
+      /* 100vh on iOS includes the area behind Safari's toolbar: use the dynamic viewport height. */
+      @supports (-webkit-touch-callout: none) {
+        html,
+        body,
+        #root {
+          height: -webkit-fill-available;
+        }
+      }
+      @supports (height: 100dvh) {
+        html,
+        body,
+        #root {
+          height: 100dvh;
+        }
+      }
+    </style>
+  <link rel="preload" href="/_expo/static/css/MarkdownTextInput-70787dc4d3b075a8440bc11419fb5527.css" as="style"><link rel="stylesheet" href="/_expo/static/css/MarkdownTextInput-70787dc4d3b075a8440bc11419fb5527.css"><link rel="icon" href="/favicon.ico" /></head>
+
+  <body>
+    <noscript>
+      You need to enable JavaScript to run this app.
+    </noscript>
+    <!-- The root element for your Expo app. -->
+    <div id="root"></div>
+  <script src="/_expo/static/js/web/entry-c20c2f81274055e3a4bf284713742a90.js" defer></script>
+</body>
+</html>
