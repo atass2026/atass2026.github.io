@@ -1,0 +1,6 @@
+# pnpm settings for branch `main` of the Pages repo (KQXS cron).
+packages:
+  - "."
+allowBuilds:
+  "@firebase/util": true
+  protobufjs: true

@@ -1,0 +1,139 @@
+# Published to .github/workflows/kqxs.yml on branch `main` of the Pages repo by scripts/publish-scraper.ps1.
+# KQXS_MODE=watch, one job per region (KQXS_REGION): live prizes, then the region's final result as soon as it is
+# drawn. GitHub delays scheduled runs (5–20 min, worst on the hour) and sometimes drops one, so each region starts
+# ~27 min before its draw (the run sleeps until then) and has a fallback 20 min later (Vietnam time, UTC+7):
+#   Miền Nam    15:47 / 16:07  (draw 16:15 → ~16:35)   cron 47 8 / 7 9
+#   Miền Trung  16:47 / 17:07  (draw 17:15 → ~17:35)   cron 47 9 / 7 10
+#   Miền Bắc    17:47 / 18:07  (draw 18:15 → ~18:35)   cron 47 10 / 7 11
+# A fallback queues behind its region's running job (own concurrency group), then finds the region final and exits.
+# A region failing never stops the others. 12:00 / 12:30 UTC = 19:00 / 19:30 Vietnam: one-shot run (safety net),
+# own concurrency group and timeout. Needs secret FIREBASE_SERVICE_ACCOUNT.
+name: KQXS
+
+on:
+  schedule:
+    - cron: '47 8 * * *'
+    - cron: '7 9 * * *'
+    - cron: '47 9 * * *'
+    - cron: '7 10 * * *'
+    - cron: '47 10 * * *'
+    - cron: '7 11 * * *'
+    - cron: '0 12 * * *'
+    - cron: '30 12 * * *'
+  workflow_dispatch:
+    inputs:
+      date:
+        description: 'YYYY-MM-DD, trống = hôm nay (giờ VN) — chỉ dùng cho once'
+        required: false
+        type: string
+      mode:
+        description: 'once = một lượt; watch = live + chốt sớm một miền'
+        required: false
+        type: choice
+        options: [once, watch]
+        default: once
+      region:
+        description: 'Miền cho watch'
+        required: false
+        type: choice
+        options: [south, central, north]
+        default: south
+
+permissions:
+  contents: read
+
+jobs:
+  watch-south:
+    if: >-
+      github.event.schedule == '47 8 * * *' || github.event.schedule == '7 9 * * *' ||
+      (github.event_name == 'workflow_dispatch' && inputs.mode == 'watch' && inputs.region == 'south')
+    runs-on: ubuntu-latest
+    timeout-minutes: 240
+    concurrency: kqxs-watch-south
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: node scrape.mjs
+        env:
+          FIREBASE_SERVICE_ACCOUNT: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
+          KQXS_MODE: watch
+          KQXS_REGION: south
+
+  watch-central:
+    if: >-
+      github.event.schedule == '47 9 * * *' || github.event.schedule == '7 10 * * *' ||
+      (github.event_name == 'workflow_dispatch' && inputs.mode == 'watch' && inputs.region == 'central')
+    runs-on: ubuntu-latest
+    timeout-minutes: 240
+    concurrency: kqxs-watch-central
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: node scrape.mjs
+        env:
+          FIREBASE_SERVICE_ACCOUNT: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
+          KQXS_MODE: watch
+          KQXS_REGION: central
+
+  watch-north:
+    if: >-
+      github.event.schedule == '47 10 * * *' || github.event.schedule == '7 11 * * *' ||
+      (github.event_name == 'workflow_dispatch' && inputs.mode == 'watch' && inputs.region == 'north')
+    runs-on: ubuntu-latest
+    timeout-minutes: 240
+    concurrency: kqxs-watch-north
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: node scrape.mjs
+        env:
+          FIREBASE_SERVICE_ACCOUNT: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
+          KQXS_MODE: watch
+          KQXS_REGION: north
+
+  scrape:
+    if: >-
+      github.event.schedule == '0 12 * * *' || github.event.schedule == '30 12 * * *' ||
+      (github.event_name == 'workflow_dispatch' && inputs.mode != 'watch')
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    concurrency: kqxs-once
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: node scrape.mjs
+        env:
+          FIREBASE_SERVICE_ACCOUNT: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
+          KQXS_DATE: ${{ inputs.date }}
+
+  # GitHub disables scheduled workflows after 60 days without repository activity;
+  # re-enabling through the API keeps it alive without any commit.
+  keepalive:
+    if: github.event_name == 'schedule' && github.event.schedule == '0 12 * * *'
+    runs-on: ubuntu-latest
+    permissions:
+      actions: write
+    steps:
+      - run: gh api -X PUT "repos/${{ github.repository }}/actions/workflows/kqxs.yml/enable"
+        env:
+          GH_TOKEN: ${{ github.token }}
