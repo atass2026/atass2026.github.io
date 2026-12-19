@@ -1,0 +1,116 @@
+# Published to .github/workflows/kqxs.yml on branch `main` of the KQXS repo by scripts/publish-scraper.ps1.
+# KQXS_MODE=watch, ONE job for all three regions: it sleeps until each region's live window, streams live prizes,
+# then saves the region's final result as soon as it is drawn (stops at 19:30 Vietnam time at the latest).
+# GitHub scheduled runs were measured 57–81 min late (2026-12-13) and sometimes dropped, so:
+#   - primary trigger: an EXTERNAL cron (cron-job.org) calls workflow_dispatch at 15:50 Vietnam time with
+#     {"mode":"watch","region":"all"} — dispatches start within seconds (see docs/KQXS_DISPATCH.md);
+#   - safety net: GitHub cron 15:00 Vietnam (08:00 UTC); up to 74 min late it is still in time for
+#     Miền Nam (live 16:14), and it just sleeps until then.
+# All watch runs share one concurrency group: a later trigger waits behind the running job, then finds every
+# region final and exits in seconds. 12:00 / 12:30 UTC = 19:00 / 19:30 Vietnam: one-shot run (safety net),
+# own concurrency group and timeout. Needs secret FIREBASE_SERVICE_ACCOUNT.
+# On failure (watch: live never reached the app / final missed; one-shot: exit 1, crash, timeout) mail-failure.sh
+# mails EmailTo from EmailFrom (Gmail app password EmailAppPassword). No mail on success.
+name: KQXS
+
+on:
+  schedule:
+    - cron: '0 8 * * *'
+    - cron: '0 12 * * *'
+    - cron: '30 12 * * *'
+  workflow_dispatch:
+    inputs:
+      date:
+        description: 'YYYY-MM-DD, trống = hôm nay (giờ VN) — chỉ dùng cho once'
+        required: false
+        type: string
+      mode:
+        description: 'once = một lượt; watch = live + chốt sớm'
+        required: false
+        type: choice
+        options: [once, watch]
+        default: once
+      region:
+        description: 'Miền cho watch (all = cả ba miền)'
+        required: false
+        type: choice
+        options: [all, south, central, north]
+        default: all
+
+permissions:
+  contents: read
+
+jobs:
+  watch:
+    if: >-
+      github.event.schedule == '0 8 * * *' ||
+      (github.event_name == 'workflow_dispatch' && inputs.mode == 'watch')
+    runs-on: ubuntu-latest
+    # Started at 15:00 it may run until the 19:30 deadline: 4 h 30; GitHub-hosted jobs stop at 6 h.
+    timeout-minutes: 355
+    concurrency: kqxs-watch
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - id: run
+        run: node scrape.mjs
+        env:
+          FIREBASE_SERVICE_ACCOUNT: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
+          KQXS_MODE: watch
+          KQXS_REGION: ${{ github.event_name == 'workflow_dispatch' && inputs.region != 'all' && inputs.region || '' }}
+      - name: Mail khi thất bại
+        if: failure() || cancelled()
+        env:
+          DEFAULT_KIND: live
+          FAILED: ${{ steps.run.outputs.failed }}
+          EMAIL_FROM: ${{ secrets.EmailFrom }}
+          EMAIL_TO: ${{ secrets.EmailTo }}
+          EMAIL_APP_PASSWORD: ${{ secrets.EmailAppPassword }}
+        run: bash mail-failure.sh
+
+  scrape:
+    if: >-
+      github.event.schedule == '0 12 * * *' || github.event.schedule == '30 12 * * *' ||
+      (github.event_name == 'workflow_dispatch' && inputs.mode != 'watch')
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    concurrency: kqxs-once
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - id: run
+        run: node scrape.mjs
+        env:
+          FIREBASE_SERVICE_ACCOUNT: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
+          KQXS_DATE: ${{ inputs.date }}
+      - name: Mail khi thất bại
+        if: failure() || cancelled()
+        env:
+          DEFAULT_KIND: nonlive
+          FAILED: ${{ steps.run.outputs.failed }}
+          EMAIL_FROM: ${{ secrets.EmailFrom }}
+          EMAIL_TO: ${{ secrets.EmailTo }}
+          EMAIL_APP_PASSWORD: ${{ secrets.EmailAppPassword }}
+        run: bash mail-failure.sh
+
+  # GitHub disables scheduled workflows after 60 days without repository activity;
+  # re-enabling through the API keeps it alive without any commit.
+  keepalive:
+    if: github.event_name == 'schedule' && github.event.schedule == '0 12 * * *'
+    runs-on: ubuntu-latest
+    permissions:
+      actions: write
+    steps:
+      - run: gh api -X PUT "repos/${{ github.repository }}/actions/workflows/kqxs.yml/enable"
+        env:
+          GH_TOKEN: ${{ github.token }}
