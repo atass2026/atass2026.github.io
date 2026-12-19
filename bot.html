@@ -26,7 +26,7 @@
     <nav class="nav">
       <div class="nav-group"><p class="nav-label">Bắt đầu</p><ul><li><a href="index.html">Bạn là ai?</a></li><li><a href="bat-dau.html">Bắt đầu</a></li></ul></div>
       <div class="nav-group"><p class="nav-label">Ghi sổ bằng Danh bạ</p><ul><li><a href="danh-ba.html">Khách &amp; Chủ</a></li><li><a href="du-chuan.html">Dư chuẩn</a></li><li><a href="ty-le.html">Tỷ lệ</a></li><li><a href="cai-dat-tin.html">Cài đặt tin</a></li></ul></div>
-      <div class="nav-group"><p class="nav-label">Nhận tin tự động</p><ul><li><a href="bot.html" class="on" aria-current="page">Bot</a></li></ul></div>
+      <div class="nav-group"><p class="nav-label">Nhận tin tự động</p><ul><li><a href="bot.html" class="on" aria-current="page">Bot</a></li><li><a href="telegram.html">Bot Telegram</a></li></ul></div>
     </nav>
     <p class="sidebar-foot">Cần hỗ trợ? <a href="https://t.me/btass">Telegram @btass</a></p>
   </aside>
@@ -36,6 +36,8 @@
     <article class="prose">
 <h1>Bot nhận tin tự động</h1>
 <p class="lead">Khách tự gửi tin vào app, bạn khỏi chép tay. Bot tự kiểm giờ, kiểm dư chuẩn, trả lời khách ngay.</p>
+
+<p>Trang này nói về Bot <b>trong app Btass</b>. Khách nhắn trong nhóm Telegram thì xem <a href="telegram.html">Bot Telegram</a>.</p>
 
 <div class="flow"><span>Khách gửi tin</span><i>→</i><span>Bot kiểm giờ, dư chuẩn</span><i>→</i><span>Trả lời "Đã nhận"</span><i>→</i><span>Hai bên cùng thấy trúng trượt</span></div>
 
@@ -65,12 +67,12 @@ không liên quan nhau, tiền tính riêng.</div>
 <h2 id="tao-bot-moi">Tạo Bot cho khách chưa có tài khoản</h2>
 <section class="box">
 <ol class="steps">
-  <li>Vào tab <b class="ui">Bots</b>, bấm <b class="ui">+</b> ở góc trên bên phải.
+  <li>Vào tab <b class="ui">Bots</b>, bấm <b class="ui">+</b> ở góc trên bên phải, chọn <b class="ui">Bot tự động</b>.
     <span class="note">Chưa có Bot nào thì bấm <b class="ui">Tạo ngay</b> giữa màn hình. Ở Danh bạ cũng có <b class="ui">+</b> → <b class="ui">Tạo Bot</b>.</span></li>
   <li>Ô <b class="ui">Tên Bot</b>: gõ tên dễ nhớ, ví dụ tên khách (ít nhất 5 chữ).</li>
   <li>Ở dòng <b class="ui">Tài khoản khách</b>, chọn ô <b class="ui">Tự tạo</b>.</li>
-  <li>Gõ tên tài khoản cho khách (chữ thường không dấu, số, ít nhất 5 chữ) và mật khẩu (ít nhất 5 chữ).
-    <span class="note">Ví dụ: tên "anhba01", mật khẩu "ba12345".</span></li>
+  <li>Gõ tên tài khoản cho khách (chữ thường không dấu, số, ít nhất 5 chữ) và mật khẩu (ít nhất 8 chữ).
+    <span class="note">Ví dụ: tên "anhba01", mật khẩu "anhba2026".</span></li>
   <li>Sửa giá ở phần <b class="ui">Chỉnh tỷ lệ</b> nếu cần. <a href="ty-le.html">Xem trang Tỷ lệ</a></li>
   <li>Bấm <b class="ui">Lưu</b>. App hiện bảng "Tài khoản đã tạo": ghi lại tên và mật khẩu, gửi cho khách.</li>
   <li>Khách cài Btass, đăng nhập. Bot hiện ở mục <b class="ui">Chủ</b> trong tab Bots của khách.</li>
@@ -81,7 +83,7 @@ không liên quan nhau, tiền tính riêng.</div>
 <section class="box">
 <ol class="steps">
   <li>Hỏi khách tên tài khoản Btass của họ (tên dùng để đăng nhập).</li>
-  <li>Tab <b class="ui">Bots</b> → <b class="ui">+</b>. Gõ <b class="ui">Tên Bot</b>.</li>
+  <li>Tab <b class="ui">Bots</b> → <b class="ui">+</b> → <b class="ui">Bot tự động</b>. Gõ <b class="ui">Tên Bot</b>.</li>
   <li>Ô <b class="ui">Tài khoản khách</b>: gõ đúng tên tài khoản của khách, không chọn "Tự tạo".
     <span class="note">Gõ sai tên, app báo "Tài khoản … không tồn tại".</span></li>
   <li>Sửa giá nếu cần, bấm <b class="ui">Lưu</b>. Khách thấy Bot mới ở mục <b class="ui">Chủ</b> và gửi tin được ngay.</li>
@@ -95,7 +97,7 @@ không liên quan nhau, tiền tính riêng.</div>
   <li>Mở tab <b class="ui">Bots</b>, trong mục <b class="ui">Chủ</b> bấm vào Bot của chủ mình.</li>
   <li>Gõ hoặc dán tin vào ô dưới cùng, ghi như nhập tin bình thường.
     <span class="note">Chữ đỏ là viết sai, sửa xong mới gửi được. Chỉ gửi được tin của hôm nay.</span></li>
-  <li>Bấm nút gửi, rồi bấm <b class="ui">Gửi tin</b> để xác nhận.</li>
+  <li>Bấm nút gửi, rồi bấm <b class="ui">Gửi</b> để xác nhận.</li>
   <li>Bot trả lời ngay: "Đã nhận" (kèm tiền), "Phần không nhận do vượt hạn mức", hoặc "Không nhận do hết giờ".</li>
   <li>Huỷ tin: nhấn giữ tin của mình → <b class="ui">Huỷ tin</b> → xác nhận.
     <span class="note">Chỉ huỷ được trong số phút chủ cho phép và trước giờ xổ.</span></li>
@@ -203,7 +205,7 @@ không liên quan nhau, tiền tính riêng.</div>
 <div class="warn">Xoá là mất hết tin của Bot, khách không gửi được nữa. Chỉ muốn tạm ngưng thì dùng <a href="#khoa-gui">Tạm khoá</a>.</div>
 </section>
     </article>
-    <nav class="pager" aria-label="Chuyển trang"><a class="pager-prev" href="cai-dat-tin.html" rel="prev"><span class="pager-dir">Trang trước</span><span class="pager-title">Cài đặt tin</span></a><span></span></nav>
+    <nav class="pager" aria-label="Chuyển trang"><a class="pager-prev" href="cai-dat-tin.html" rel="prev"><span class="pager-dir">Trang trước</span><span class="pager-title">Cài đặt tin</span></a><a class="pager-next" href="telegram.html" rel="next"><span class="pager-dir">Trang tiếp</span><span class="pager-title">Bot Telegram</span></a></nav>
     <footer class="site-foot">Btass · Hướng dẫn sử dụng. Cần hỗ trợ: Telegram <a href="https://t.me/btass">@btass</a>.</footer>
   </main>
   <aside class="toc" aria-label="Trên trang này">

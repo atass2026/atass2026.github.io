@@ -27,7 +27,7 @@
     <nav class="nav">
       <div class="nav-group"><p class="nav-label">Bắt đầu</p><ul><li><a href="index.html" class="on" aria-current="page">Bạn là ai?</a></li><li><a href="bat-dau.html">Bắt đầu</a></li></ul></div>
       <div class="nav-group"><p class="nav-label">Ghi sổ bằng Danh bạ</p><ul><li><a href="danh-ba.html">Khách &amp; Chủ</a></li><li><a href="du-chuan.html">Dư chuẩn</a></li><li><a href="ty-le.html">Tỷ lệ</a></li><li><a href="cai-dat-tin.html">Cài đặt tin</a></li></ul></div>
-      <div class="nav-group"><p class="nav-label">Nhận tin tự động</p><ul><li><a href="bot.html">Bot</a></li></ul></div>
+      <div class="nav-group"><p class="nav-label">Nhận tin tự động</p><ul><li><a href="bot.html">Bot</a></li><li><a href="telegram.html">Bot Telegram</a></li></ul></div>
     </nav>
     <p class="sidebar-foot">Cần hỗ trợ? <a href="https://t.me/btass">Telegram @btass</a></p>
   </aside>
@@ -46,11 +46,13 @@
   <a class="card" href="#la-khach"><span class="who">Tôi là khách, chủ đưa tài khoản cho tôi</span><span class="what">Tôi chỉ cần gửi tin cho chủ và xem trúng trượt.</span><span class="tag">Trường hợp 5 →</span></a>
   <a class="card" href="#nguoi-xem"><span class="who">Tôi là người phụ việc, kế toán</span><span class="what">Chỉ xem tin và tiền, không sửa gì.</span><span class="tag">Trường hợp 6 →</span></a>
   <a class="card" href="#cach-ghi-rieng"><span class="who">Khách tôi ghi kiểu riêng</span><span class="what">Ví dụ "10k" là 10 nghìn, "x" là bao, "dc" là đầu cuối.</span><span class="tag">Trường hợp 7 →</span></a>
+  <a class="card" href="#nhom-telegram"><span class="who">Khách tôi nhắn trong nhóm Telegram</span><span class="what">Khách không muốn cài app. Bot đọc tin trong nhóm, tự nhận, tự trả lời.</span><span class="tag">Trường hợp 8 →</span></a>
+  <a class="card" href="#telegram-tu-nhap"><span class="who">Khách nhắn Telegram, tôi muốn xem rồi mới nhập</span><span class="what">App gom hết tin trong nhóm, tôi chọn nhiều tin và nhập một lần.</span><span class="tag">Trường hợp 9 →</span></a>
 </div>
 
 <div class="tip"><b>Hai chữ dễ nhầm.</b> <b>Khách</b> là người gửi số cho bạn. <b>Chủ</b> (đầu trên) là người bạn chuyển số lên.
 Trong <b class="ui">Danh bạ</b>, khách và chủ chỉ là dòng ghi sổ trong máy bạn. Trong tab <b class="ui">Bots</b>, khách và chủ là
-tài khoản Btass thật của người khác. Xem <a href="bat-dau.html#hai-cach">Hai cách dùng app</a>.</div>
+tài khoản Btass thật của người khác (riêng Bot Telegram thì dùng khách trong Danh bạ). Xem <a href="bat-dau.html#hai-cach">Các cách dùng app</a>.</div>
 
 <h2 id="ghi-so">Trường hợp 1 · Tôi nhận tin của khách, tự ghi vào app</h2>
 <section class="box">
@@ -135,6 +137,30 @@ không cần tạo "chủ" hay "khách" ở đâu khác.</p>
 <p>App có 11 công tắc để đọc tin theo thói quen ghi của khách, ví dụ <code>10k</code> là 10 nghìn, <code>x</code> là bao,
 <code>dc</code> là đầu cuối, <code>11-5-10</code> là đầu 5 đuôi 10. <a href="cai-dat-tin.html">Xem Cài đặt tin</a></p>
 </section>
+
+<h2 id="nhom-telegram">Trường hợp 8 · Khách tôi nhắn trong nhóm Telegram</h2>
+<section class="box">
+<p>Dùng <b class="ui">Bot Telegram auto</b>. Khách chỉ cần Telegram, không cần tài khoản Btass.</p>
+<div class="flow"><span>Khách nhắn trong nhóm</span><i>→</i><span>Bot trả lời "Đã nhận"</span><i>→</i><span>Vé vào khách trong Danh bạ</span></div>
+<ol class="steps">
+  <li>Tạo khách trong Danh bạ, đặt giá. <a href="danh-ba.html#tao-khach">Xem cách làm</a></li>
+  <li>Tạo bot, thêm bot vào nhóm, gõ mã để nối. <a href="telegram.html#tao-bot">Xem cách làm</a></li>
+  <li>Gửi khách phần hướng dẫn cách nhắn, cách huỷ. <a href="telegram.html#khach-nhan">Hướng dẫn cho khách</a></li>
+  <li>Sợ nhận quá tay: bật <b class="ui">Chỉ nhận trong dư chuẩn</b>, phần dư bot trả lại trong nhóm. <a href="telegram.html#trong-chuan">Xem cách làm</a></li>
+  <li>Muốn tự gật từng tin: tắt <b class="ui">Tự nhận tin</b>. <a href="telegram.html#duyet-tin">Xem cách làm</a></li>
+  <li>Cuối ngày mở khách trong Danh bạ, bấm <b class="ui">Tổng kết</b>. <a href="danh-ba.html#tong-ket">Xem cách làm</a></li>
+</ol>
+</section>
+
+<h2 id="telegram-tu-nhap">Trường hợp 9 · Khách nhắn Telegram, tôi muốn xem rồi mới nhập</h2>
+<section class="box">
+<p>Dùng <b class="ui">Bot Telegram lấy tin</b>. Bot im lặng trong nhóm, chỉ chép tin về app để bạn khỏi sao chép, dán từng tin.</p>
+<ol class="steps">
+  <li>Tạo bot lấy tin cho khách và nối nhóm. <a href="telegram.html#lay-tin">Xem cách làm</a></li>
+  <li>Mở bot, nhấn giữ để chọn nhiều tin, bấm <b class="ui">Nhập</b>.</li>
+  <li>Sửa tin có viền đỏ, bỏ tin nói chuyện, rồi bấm nhập. Vé vào sổ khách như bạn tự gõ.</li>
+</ol>
+</section>
     </article>
     <nav class="pager" aria-label="Chuyển trang"><span></span><a class="pager-next" href="bat-dau.html" rel="next"><span class="pager-dir">Trang tiếp</span><span class="pager-title">Bắt đầu</span></a></nav>
     <footer class="site-foot">Btass · Hướng dẫn sử dụng. Cần hỗ trợ: Telegram <a href="https://t.me/btass">@btass</a>.</footer>
@@ -149,6 +175,8 @@ không cần tạo "chủ" hay "khách" ở đâu khác.</p>
       <li><a href="#la-khach">Trường hợp 5 · Tôi là khách, chủ đưa tài khoản cho tôi</a></li>
       <li><a href="#nguoi-xem">Trường hợp 6 · Tôi là người phụ việc, kế toán</a></li>
       <li><a href="#cach-ghi-rieng">Trường hợp 7 · Khách tôi ghi kiểu riêng</a></li>
+      <li><a href="#nhom-telegram">Trường hợp 8 · Khách tôi nhắn trong nhóm Telegram</a></li>
+      <li><a href="#telegram-tu-nhap">Trường hợp 9 · Khách nhắn Telegram, tôi muốn xem rồi mới nhập</a></li>
     </ul>
   </aside>
 </div>
